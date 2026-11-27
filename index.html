@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><title>Finanças Pessoais</title><style id="app-style">
+:root{--bg:#F5F5F2;--surface:#FFFFFF;--ink:#191C1A;--muted:#666D69;--line:#E0E3DE;--accent:#0E5E4C;--accent-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111312;--surface:#1A1D1B;--ink:#E8EBE7;--muted:#9AA29D;--line:#2C312E;--accent:#5BB79C;--accent-ink:#0B1D17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111312;--surface:#1A1D1B;--ink:#E8EBE7;--muted:#9AA29D;--line:#2C312E;--accent:#5BB79C;--accent-ink:#0B1D17;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);margin:0;font:14px/1.45 Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 110px;min-width:0}
+header h1{font-size:22px;font-weight:600;margin:0}
+.sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.tile span{color:var(--muted);font-size:12px}
+.tile b{display:block;font-size:19px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.stack{display:grid;gap:16px;min-width:0}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv span:first-child{min-width:0;overflow-wrap:anywhere}
+.kv span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--line);color:var(--muted);white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.thread{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:8px;max-width:1100px;margin:0 auto 8px}
+.msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.msg.assistant{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.composer{display:flex;gap:8px;max-width:1100px;margin:0 auto}
+textarea{flex:1;resize:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+button{font:inherit;border:0;border-radius:10px;padding:0 16px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{max-width:1100px;margin:6px auto 0;font-size:12px;color:var(--muted);min-height:1em}
+.dock:not(.open) .chips,.dock:not(.open) .thread,.dock:not(.open) .note,.dock:not(.open) #closechat{display:none!important}.dock:not(.open){padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.dock.open{top:0;display:flex;flex-direction:column;z-index:50}.dock.open .thread{flex:1;max-height:none}#closechat{display:none;margin:0 auto 8px;background:var(--line);color:var(--ink);font-size:12px;padding:6px 12px}.dock.open #closechat{display:block}</style><div id="app"></div><div id="dock"></div><script type="application/json" id="state">{"lancamentos":[{"id":1,"data":"2026-11-16","tipo":"entrada","valor":400,"descricao":"Mesada"},{"id":2,"data":"2026-11-16","tipo":"gasto","valor":237.2,"descricao":"Porto Soso 4/10","cartao":"Inter","fatura":"2026-11","categoria":"Outros"},{"id":3,"data":"2026-11-16","tipo":"gasto","valor":46,"descricao":"Jeronimo","cartao":"Inter","fatura":"2026-11","categoria":"David"},{"id":4,"data":"2026-11-16","tipo":"gasto","valor":45,"descricao":"Duo gourmet","cartao":"XP","fatura":"2026-11","categoria":"Outros"},{"id":5,"data":"2026-11-16","tipo":"gasto","valor":199.74,"descricao":"Kanpai","cartao":"XP","fatura":"2026-11","categoria":"David"},{"id":6,"data":"2026-11-16","tipo":"gasto","valor":28.44,"descricao":"Balas IAPS","cartao":"XP","fatura":"2026-11","categoria":"Outros"},{"id":7,"data":"2026-11-16","tipo":"gasto","valor":91.41,"descricao":"Verdemar Mariana","cartao":"XP","fatura":"2026-11","categoria":"Outros"},{"id":10,"data":"2026-11-16","tipo":"emprestimo","valor":242,"pessoa":"Soso","descricao":"Saldo devedor importado"},{"id":11,"data":"2026-11-16","tipo":"emprestimo","valor":2372.04,"pessoa":"Reformas","descricao":"Saldo devedor importado"},{"id":12,"data":"2026-11-16","tipo":"emprestimo","valor":400,"pessoa":"Mamae","descricao":"Saldo devedor importado"},{"id":13,"data":"2026-11-16","tipo":"emprestimo","valor":28.44,"pessoa":"IAPS","descricao":"Saldo devedor importado"},{"id":14,"data":"2026-11-16","tipo":"compra","valor":405.49,"ativo":"MXRF11","qtd":43,"descricao":"Carteira importada"},{"id":15,"data":"2026-11-16","tipo":"compra","valor":496.25,"ativo":"BBAS3","qtd":30,"descricao":"Carteira importada"},{"id":16,"data":"2026-11-16","tipo":"compra","valor":313.29,"ativo":"BBSE3","qtd":9,"descricao":"Carteira importada"},{"id":17,"data":"2026-11-16","tipo":"compra","valor":408.66,"ativo":"VGIR11","qtd":42,"descricao":"Carteira importada"},{"id":18,"data":"2026-11-16","tipo":"compra","valor":813.12,"ativo":"BTLG11","qtd":8,"descricao":"Carteira importada"},{"id":19,"data":"2026-11-16","tipo":"compra","valor":768,"ativo":"LFTS11","qtd":5,"descricao":"Carteira importada"},{"id":20,"data":"2026-11-16","tipo":"compra","valor":126.27,"ativo":"ITUB4","qtd":3,"descricao":"Carteira importada"},{"id":21,"data":"2026-11-16","tipo":"compra","valor":880.3,"ativo":"IVVB11","qtd":2,"descricao":"Carteira importada"},{"id":22,"data":"2026-11-16","tipo":"compra","valor":85.08,"ativo":"BBDC4","qtd":6,"descricao":"Carteira importada"},{"id":23,"data":"2026-11-16","tipo":"cdb_aporte","valor":281.99,"nome":"LIG sem IR 85%CDI","descricao":"Saldo importado"},{"id":24,"data":"2026-11-16","tipo":"cdb_aporte","valor":1000,"nome":"CDB AFINZ 119% CDI","descricao":"Saldo importado"},{"id":25,"data":"2026-11-16","tipo":"cdb_aporte","valor":1378.32,"nome":"LCA BV isento IR 84%CDI","descricao":"Saldo importado"},{"id":26,"data":"2026-11-16","tipo":"cdb_aporte","valor":191.41,"nome":"CDB","descricao":"Saldo atual (planilha)"},{"id":27,"data":"2026-11-16","tipo":"recebimento","valor":2372.04,"descricao":"Pagamento total","pessoa":"Reformas"}],"chat":[{"role":"user","content":"Reformas me pagou"},{"role":"assistant","content":"\"Reformas me pagou\" não diz quanto foi pago. O saldo devedor de Reformas é R$ 2.372,04.\n\nPara registrar o recebimento, preciso saber qual das opções vale:\n1. Reformas pagou tudo, ou seja, R$ 2.372,04.\n2. Reformas pagou só uma parte. Nesse caso, me diga o valor.\n\nAssim que você responder, eu registro."},{"role":"user","content":"Pagou tudo"},{"role":"assistant","content":"Registrei o recebimento de R$ 2.372,04 de Reformas em 16/11/2026 (id 27). O saldo devedor de Reformas agora é R$ 0,00."}],"nextId":28,"cdbSaques":[{"para":"Emergência","descricao":"Pix","valor":100.0},{"para":"Fatura XP","descricao":"Verdemar mari","valor":91.41}]}</script><script id="app-code">
+(function(){
+'use strict';
+var $ = function(s){ return document.querySelector(s); };
+var SRC = $('#app-code').textContent;
+var CSS = $('#app-style').textContent;
+var HEAD = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>';
+var LINK = '<meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"><title>Finanças Pessoais</title>';
+var DOCK = '<div class="dock"><button type="button" id="closechat">Fechar conversa</button><div class="chips" style="display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto 8px"><button type="button" class="chip" data-t="comprei 320 no Nubank, fatura de dezembro" style="font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap">Compra no cartão</button><button type="button" class="chip" data-t="emprestei R$100 pro Dani" style="font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap">Emprestei dinheiro</button><button type="button" class="chip" data-t="Dani me pagou" style="font-size:12px;font-weight:500;padding:4px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);white-space:nowrap">Recebi pagamento</button></div><div class="thread" id="thread" hidden></div><form class="composer" id="form"><textarea id="msg" rows="1" placeholder="Ex.: comprei um tênis de 320 no Nubank"></textarea><button id="send" type="submit">Enviar</button></form><p class="note" id="note"></p></div>';
+var TYPES = {gasto:'Gasto',compra:'Compra de ação',venda:'Venda de ação',emprestimo:'Emprestei a',recebimento:'Recebi de',cdb_aporte:'Aporte CDB',cdb_resgate:'Resgate CDB',entrada:'Entrada',pagamento:'Pagamento de fatura'};
+var ERR = {not_granted:'Para usar o assistente, permita o uso do Claude nesta página.',rate_limited:'Muitas mensagens seguidas. Espere um pouco e tente de novo.',sampling_disabled:'O Claude não está disponível na sua conta.',prompt_too_large:'A conversa ficou longa demais. Apague o histórico e comece de novo.',refused:'Não consegui registrar isso. Reformule a mensagem.','default':'Algo deu errado. Tente de novo.'};
+var state = JSON.parse($('#state').textContent);
+state.lancamentos = state.lancamentos || [];
+state.chat = state.chat || [];
+state.comprovantes = state.comprovantes || [];
+state.notas = state.notas || ['Quando eu disser que fechei uma fatura: gerar um arquivo com os gastos dessa fatura (data, descrição, categoria, valor e total) para a pasta de comprovantes, e perguntar se quero manter esses gastos na fatura.'];
+if(!state.nextId){ state.nextId = state.lancamentos.reduce(function(m,l){ return Math.max(m,l.id); }, 0) + 1; }
+var busy = false, pending = '';
+var NS = {};
+
+function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function brl(v){ return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function todayISO(){ var d = new Date(Date.now() - new Date().getTimezoneOffset()*60000); return d.toISOString().slice(0,10); }
+function mesAtual(){ return todayISO().slice(0,7); }
+function qtdFmt(q){ return Number(q||0).toLocaleString('pt-BR',{maximumFractionDigits:4}); }
+
+function summarize(s){
+  var L = s.lancamentos, faturas = {}, pagos = {}, cats = {}, dev = {}, acoes = {}, cdb = {}, gastos = 0, entradas = 0;
+  L.forEach(function(l){
+    if(l.tipo === 'gasto'){
+      gastos += l.valor;
+      var k = (l.cartao || 'Sem cartão') + ' · ' + (l.fatura || 'sem fatura');
+      faturas[k] = (faturas[k] || 0) + l.valor;
+      var c = l.categoria || 'Sem categoria';
+      cats[c] = (cats[c] || 0) + l.valor;
+    }
+    if(l.tipo === 'pagamento'){ var kp = (l.cartao || 'Sem cartão') + ' · ' + (l.fatura || 'sem fatura'); pagos[kp] = (pagos[kp] || 0) + l.valor; }
+    if(l.tipo === 'entrada') entradas += l.valor;
+    if(l.tipo === 'emprestimo') dev[l.pessoa || 'Sem nome'] = (dev[l.pessoa || 'Sem nome'] || 0) + l.valor;
+    if(l.tipo === 'recebimento') dev[l.pessoa || 'Sem nome'] = (dev[l.pessoa || 'Sem nome'] || 0) - l.valor;
+    if(l.tipo === 'compra' || l.tipo === 'venda'){
+      var a = acoes[l.ativo || '?'] || (acoes[l.ativo || '?'] = {qtd:0, custo:0});
+      var sg = l.tipo === 'compra' ? 1 : -1;
+      a.qtd += sg * (l.qtd || 0); a.custo += sg * l.valor;
+    }
+    if(l.tipo === 'cdb_aporte' || l.tipo === 'cdb_resgate'){
+      var n = l.nome || 'CDB';
+      cdb[n] = (cdb[n] || 0) + (l.tipo === 'cdb_aporte' ? l.valor : -l.valor);
+    }
+  });
+  var devedores = {};
+  Object.keys(dev).forEach(function(k){ if(dev[k] > 0.005) devedores[k] = Math.round(dev[k]*100)/100; });
+  return {mesAtual:mesAtual(), gastos:gastos, entradas:entradas, faturas:faturas, pagos:pagos, categorias:cats, devedores:devedores, acoes:acoes, cdb:cdb};
+}
+
+function addEntry(i){
+  var tipo = String(i.tipo || '');
+  if(!Object.prototype.hasOwnProperty.call(TYPES, tipo)) throw new Error('tipo inválido: ' + tipo);
+  var valor = Math.round(Number(i.valor) * 100) / 100;
+  if(!(valor > 0)) throw new Error('valor inválido');
+  var l = {id: state.nextId++, data: /^\d{4}-\d{2}-\d{2}$/.test(i.data || '') ? i.data : todayISO(), tipo: tipo, valor: valor};
+  ['descricao','categoria','cartao','fatura','pessoa','nome'].forEach(function(k){ if(i[k]) l[k] = String(i[k]).slice(0,120); });
+  if(i.ativo) l.ativo = String(i.ativo).toUpperCase().slice(0,12);
+  if(i.qtd != null) l.qtd = Number(i.qtd) || 0;
+  if(tipo === 'gasto' && l.cartao && !l.fatura) l.fatura = mesAtual();
+  state.lancamentos.push(l);
+  return {registrado: l};
+}
+function removeEntry(id){
+  var before = state.lancamentos.length;
+  state.lancamentos = state.lancamentos.filter(function(l){ return l.id !== id; });
+  if(state.lancamentos.length === before) throw new Error('lançamento #' + id + ' não encontrado');
+  return {removido: id};
+}
+
+var TOOLS = [
+  {name:'registrar', description:'Registra um lançamento e devolve o id criado. tipo: gasto, compra, venda, emprestimo, recebimento, cdb_aporte, cdb_resgate, entrada ou pagamento. Valor em reais como número.', inputSchema:{type:'object', properties:{tipo:{type:'string'}, data:{type:'string', description:'AAAA-MM-DD'}, descricao:{type:'string'}, valor:{type:'number'}, categoria:{type:'string'}, cartao:{type:'string'}, fatura:{type:'string', description:'mês de referência, ex: 2026-12'}, ativo:{type:'string'}, qtd:{type:'number'}, pessoa:{type:'string'}, nome:{type:'string', description:'nome do CDB'}}, required:['tipo','valor']}, execute:function(i){ return addEntry(i); }},
+  {name:'remover', description:'Remove um lançamento pelo id. Use somente quando o usuário pedir explicitamente.', inputSchema:{type:'object', properties:{id:{type:'number'}}, required:['id']}, execute:function(i){ return removeEntry(Number(i.id)); }},
+  {name:'resumo', description:'Devolve os totais atuais: gastos por fatura e categoria, valores a receber, carteira de ações e CDB.', execute:function(){ return summarize(state); }}
+];
+
+function instr(){
+  var rows = state.lancamentos.slice(-150).map(function(l){
+    return [l.id,l.data,l.tipo,l.descricao,l.valor,l.categoria,l.cartao,l.fatura,l.ativo,l.qtd,l.pessoa,l.nome].filter(function(v){ return v !== undefined && v !== ''; }).join(' | ');
+  }).join('\n');
+  return 'Você organiza as finanças pessoais de um usuário no Brasil, em português.\n' +
+    'Hoje é ' + todayISO() + ' (mês de referência atual: ' + mesAtual() + ').\n' +
+    'Use as ferramentas: registrar (criar), remover (só se ele pedir) e resumo (totais).\n' +
+    'Tipos: gasto (compra no cartão ou despesa; use categoria, cartao e fatura quando citados), compra (compra de ação; ativo em maiúsculas, qtd e valor total), venda (venda de ação), emprestimo (dinheiro emprestado a alguém; pessoa), recebimento (alguém pagou de volta; pessoa), cdb_aporte (dinheiro colocado no CDB; nome), cdb_resgate (retirada do CDB), entrada (renda), pagamento (dinheiro que saiu para pagar uma fatura; cartao e fatura).\n' +
+    'Regras: gasto no cartão sem fatura informada vai para a fatura do mês atual. Nunca deduza a fatura a partir da data do pagamento. Dívida: emprestimo aumenta o que a pessoa deve; recebimento reduz. Quando a pessoa pagar tudo, registre um recebimento do valor restante. Se faltar algo essencial, pergunte antes de registrar. Não invente valores.\n' +
+    'Notas salvas pelo usuário: ' + state.notas.join(' | ') + '\n' +
+    'Ao final responda em até três frases curtas com o que mudou e o total afetado, citando o mês quando for relevante.\n\n' +
+    'Lançamentos atuais (id | data | tipo | descrição | valor | ...):\n' + (rows || '(nenhum)') + '\n\n' +
+    'Totais atuais: ' + JSON.stringify(summarize(state)).slice(0,4000);
+}
+
+function buildDoc(s){
+  return HEAD + LINK + '<style id="app-style">' + CSS + '</style><div id="app"></div><div id="dock"></div><script type="application/json" id="state">' + JSON.stringify(s).replace(/</g,'\\u003c') + '<\/script><script id="app-code">' + SRC + '<\/script></body></html>';
+}
+
+async function getNS(name){
+  if(!(name in NS)){
+    NS[name] = null;
+    try { NS[name] = (window.claude && window.claude.use) ? await window.claude.use(name) : null; } catch(e){ NS[name] = null; }
+  }
+  return NS[name];
+}
+function setNote(t){ var n = $('#note'); if(n) n.textContent = t; }
+
+function desc(l){
+  var parts = [l.descricao || '', l.ativo ? l.ativo + (l.qtd ? ' × ' + qtdFmt(l.qtd) : '') : '', l.pessoa || '', l.nome || '', l.cartao ? 'cartão ' + l.cartao + (l.fatura ? ' · ' + l.fatura : '') : ''];
+  return parts.filter(Boolean).join(' · ') || '—';
+}
+function block(title, rows){
+  var body = rows.length ? rows.map(function(r){ return '<div class="kv"><span>' + esc(r[0]) + '</span><span>' + r[1] + '</span></div>'; }).join('') : '<p class="empty">Nada registrado ainda.</p>';
+  return '<section class="panel"><h2>' + esc(title) + '</h2>' + body + '</section>';
+}
+function byValue(obj){ return Object.keys(obj).sort(function(a,b){ return Math.abs(obj[b]) - Math.abs(obj[a]); }); }
+
+function renderApp(){
+  var s = summarize(state);
+  var recent = state.lancamentos.slice().sort(function(a,b){ return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1); }).slice(0,10);
+  var sumDev = Object.keys(s.devedores).reduce(function(t,k){ return t + s.devedores[k]; }, 0);
+  var sumAc = Object.keys(s.acoes).reduce(function(t,k){ return t + s.acoes[k].custo; }, 0);
+  var sumCdb = Object.keys(s.cdb).reduce(function(t,k){ return t + s.cdb[k]; }, 0);
+  function tile(a,b){ return '<div class="tile"><span>' + a + '</span><b>' + b + '</b></div>'; }
+  function kv(a,b){ return '<div class="kv"><span>' + a + '</span><span>' + b + '</span></div>'; }
+  function panel(title, inner){ return '<section class="panel"><h2>' + esc(title) + '</h2>' + inner + '</section>'; }
+  var empty = '<p class="empty">Ainda não há lançamentos. Escreva no campo abaixo o que aconteceu, por exemplo: “comprei um tênis de 320 no Nubank, fatura de dezembro”.</p>';
+  var table = '<div class="scroll"><table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class="num">Valor</th></tr></thead><tbody>' + recent.map(function(l){
+    return '<tr><td>' + esc(l.data) + '</td><td><span class="tag">' + esc(TYPES[l.tipo]) + '</span></td><td>' + esc(desc(l)) + '</td><td class="num">' + brl(l.valor) + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+
+  // Faturas: total, já pago (resgates do CDB para "Fatura <cartão>") e a pagar
+  var fat = Object.keys(s.faturas).sort().map(function(k){
+    var cartao = k.split(' · ')[0];
+    var total = s.faturas[k];
+    var pago = s.pagos[k] || 0;
+    return '<div class="kv"><span><b>' + esc(k) + '</b></span><span></span></div>' + kv('Total da fatura', brl(total)) + kv('Já paguei', brl(pago)) + kv('Ainda a pagar', brl(Math.max(total - pago, 0)));
+  }).join('');
+  var faturasInner = fat || '<p class="empty">Nenhuma fatura ainda.</p>';
+
+  // Categorias com o critério de cada uma
+  var crit = {'Outros':'gastos gerais','David':'pra mim (Davi)','amor':'com minha namorada','Sem categoria':'sem categoria'};
+  var base = ['Outros','David','amor'];
+  var catKeys = base.concat(Object.keys(s.categorias).filter(function(k){ return base.indexOf(k) < 0; }));
+  var catInner = catKeys.map(function(k){ return kv(esc(k) + ' · ' + esc(crit[k] || 'sem critério'), brl(s.categorias[k] || 0)); }).join('');
+
+  var devInner = byValue(s.devedores).map(function(k){ return kv(esc(k), brl(s.devedores[k])); }).join('') || '<p class="empty">Nada registrado ainda.</p>';
+
+  var acInner = Object.keys(s.acoes).filter(function(k){ return s.acoes[k].qtd !== 0 || s.acoes[k].custo !== 0; }).map(function(k){
+    return kv(esc(k) + ' · ' + qtdFmt(s.acoes[k].qtd) + ' cotas', brl(s.acoes[k].custo));
+  }).join('') + kv('<b>Total da carteira</b>', '<b>' + brl(sumAc) + '</b>');
+
+  function tbl(head, rows, total){ return '<div class="scroll"><table><thead><tr>' + head.map(function(h,i){ return '<th' + (i===head.length-1?' class="num"':'') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + total + '</tbody></table></div>'; }
+  var saques = state.cdbSaques || [];
+  var saqTot = saques.reduce(function(t,r){ return t + r.valor; }, 0);
+  var saqRows = saques.map(function(r){ return '<tr><td><b>' + esc(r.para) + '</b></td><td>' + esc(r.descricao) + '</td><td class="num">' + brl(r.valor) + '</td></tr>'; });
+  var cdbBasico = tbl(['Para que','Descrição','Valor'], saqRows, '<tr><td colspan="2"><b>Total</b></td><td class="num"><b>' + brl(saqTot) + '</b></td></tr>');
+  var invs = state.lancamentos.filter(function(l){ return l.tipo === 'cdb_aporte' && l.nome !== 'CDB'; });
+  var invTot = invs.reduce(function(t,l){ return t + l.valor; }, 0);
+  var invRows = invs.map(function(l){ return '<tr><td>' + esc(l.nome) + '</td><td class="num">' + brl(l.valor) + '</td></tr>'; });
+  var invTable = tbl(['Nome','Valor'], invRows, '<tr><td><b>Total</b></td><td class="num"><b>' + brl(invTot) + '</b></td></tr>');
+  var cdbSaldo = s.cdb['CDB'] || 0;
+  var comps = (state.comprovantes || []).map(function(c){ return kv(esc(c.nome) + ' <small>' + esc(c.data) + '</small>', '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">abrir</a>'); }).join('') || '<p class="empty">Nenhum comprovante ainda.</p>';
+  var anexoPanel = panel('Comprovantes e faturas fechadas', comps + '<p class="empty" style="margin:10px 0 6px">Anexar comprovante:</p><input type="file" id="anexo" accept="image/*,application/pdf,.csv,.md,.txt,.json" style="font-size:13px;max-width:100%">');
+
+  var h = '<div class="wrap"><header><h1>Finanças Pessoais</h1><p class="sub">Mês de referência: ' + esc(s.mesAtual) + '. Você registra conversando no campo abaixo.</p></header>';
+  var LIMITE_MES = 400, CAT_PESSOAL = 'David';
+  function fatTot(card){ return Object.keys(s.faturas).filter(function(k){ return k.split(' · ')[0] === card; }).reduce(function(t,k){ return t + s.faturas[k]; }, 0); }
+  function fatLabel(card){ var ks = Object.keys(s.faturas).filter(function(k){ return k.split(' · ')[0] === card; }); return card + (ks.length ? ' · ' + ks.map(function(k){ return k.split(' · ')[1]; }).join(', ') : ''); }
+  var ainda = LIMITE_MES - (s.categorias[CAT_PESSOAL] || 0);
+  h += '<section class="tiles">' + tile('Fatura XP', brl(fatTot('XP')) + ' <small>' + esc(fatLabel('XP').replace('XP · ','')) + '</small>') + tile('Fatura Inter', brl(fatTot('Inter')) + ' <small>' + esc(fatLabel('Inter').replace('Inter · ','')) + '</small>') + tile('Ainda posso gastar', brl(ainda)) + tile('A receber', brl(sumDev)) + tile('Ações, custo líquido', brl(sumAc)) + tile('CDB básico', brl(s.cdb['CDB'] || 0)) + '</section>';
+  h += '<div class="grid"><div class="stack">' + panel('Faturas de cartão', faturasInner) + panel('Gastos por critério', catInner) + panel('Devedores', devInner) + panel('Carteira de ações', acInner) + anexoPanel + panel('CDB básico', kv('Saldo atual', brl(cdbSaldo)) + cdbBasico) + panel('Investimentos fora do comum', invTable) + '</div></div>';
+  h += '<div style="margin-top:16px">' + panel('Últimos 10 lançamentos', recent.length ? table : empty) + '</div></div>';
+  $('#app').innerHTML = h;
+}
+
+function renderThread(){
+  var t = $('#thread'); if(!t) return;
+  var items = state.chat.map(function(m){ return '<div class="msg ' + m.role + '">' + esc(m.content) + '</div>'; });
+  if(busy) items.push('<div class="msg assistant">' + (pending ? esc(pending) : 'Pensando...') + '</div>');
+  t.innerHTML = items.join('');
+  t.hidden = items.length === 0;
+  t.scrollTop = t.scrollHeight;
+  var b = $('#send'); if(b) b.disabled = busy;
+}
+
+async function persist(){
+  var art = await getNS('artifact');
+  if(!art){ setNote('Não foi possível salvar nesta visualização.'); return; }
+  try { await art.publish(buildDoc(state)); }
+  catch(e){
+    if(e && (e.code === 'not_writer' || e.code === 'not_granted')) setNote('Esta visualização é somente leitura.');
+    else if(e && e.code !== 'conflict') setNote('Não consegui salvar agora. Tente de novo.');
+  }
+}
+
+async function uploadAnexo(input){
+  var f = input.files && input.files[0];
+  if(!f) return;
+  var assets = await getNS('assets');
+  if(!assets){ setNote('Anexos não estão disponíveis nesta visualização.'); input.value=''; return; }
+  try {
+    var r = await assets.upload(f);
+    state.comprovantes = (state.comprovantes || []).concat([{nome: f.name.slice(0,120), url: r.url, id: r.id, data: todayISO()}]);
+    renderApp(); renderThread();
+    await persist();
+  } catch(e){ setNote('Não consegui enviar o arquivo. Tente de novo.'); }
+  input.value = '';
+}
+
+async function ask(text){
+  var sample = await getNS('sample');
+  if(!sample){ setNote(ERR.not_granted); return; }
+  state.chat.push({role:'user', content:text});
+  state.chat = state.chat.slice(-24);
+  busy = true; pending = ''; setNote(''); renderThread();
+  var turns = [{role:'user', content: instr()}].concat(state.chat.slice(-12));
+  var reply;
+  try {
+    var r = await sample(turns, {modelTier:'default', cache:false, tools:TOOLS, onText:function(u){ pending = u.text; renderThread(); }});
+    reply = r.text;
+  } catch(e){
+    reply = (e && e.text) || ERR[e && e.code] || ERR['default'];
+  }
+  busy = false; pending = '';
+  state.chat.push({role:'assistant', content:reply});
+  state.chat = state.chat.slice(-24);
+  renderApp(); renderThread();
+  await persist();
+}
+
+function boot(){
+  $('#dock').innerHTML = DOCK;
+  var ta = $('#msg');
+  var dockEl = $('.dock');
+  ta.addEventListener('focus', function(){ dockEl.classList.add('open'); });
+  dockEl.addEventListener('focusout', function(e){ if(!dockEl.contains(e.relatedTarget)) dockEl.classList.remove('open'); });
+  $('#closechat').addEventListener('click', function(){ dockEl.classList.remove('open'); ta.blur(); });
+  document.querySelectorAll('.chip').forEach(function(b){ b.addEventListener('click', function(){ ta.value = b.getAttribute('data-t'); ta.focus(); }); });
+  try { var d = sessionStorage.getItem('fin-draft'); if(d) ta.value = d; } catch(e){}
+  ta.addEventListener('input', function(){ try { sessionStorage.setItem('fin-draft', ta.value); } catch(e){} });
+  ta.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('#form').requestSubmit(); } });
+  $('#form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var txt = ta.value.trim();
+    if(!txt || busy) return;
+    ta.value = ''; try { sessionStorage.removeItem('fin-draft'); } catch(err){}
+    ask(txt);
+  });
+  document.addEventListener('change', function(e){ if(e.target && e.target.id === 'anexo') uploadAnexo(e.target); });
+  renderApp(); renderThread();
+}
+boot();
+})();
+</script></body></html>
